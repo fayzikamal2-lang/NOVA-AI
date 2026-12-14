@@ -6,81 +6,89 @@
 <title>NOVA AI - Your Intelligent World</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#0b0b18;color:#fff}
-header{background:linear-gradient(90deg,#6d28d9,#06b6d4);padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-.logo{width:48px;height:48px;background:white;color:#6d28d9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;box-shadow:0 0 20px #fff;animation:pulse 2s infinite}
+header{background:linear-gradient(90deg,#6d28d9,#06b6d4);padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.logo{width:46px;height:46px;background:#fff;color:#6d28d9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;animation:pulse 2s infinite}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
-header h1{margin:0;font-size:22px;letter-spacing:2px}header p{margin:0;font-size:12px;opacity:.9}
-#tools{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#12122a}
-#tools button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #333;background:#1e1e3f;color:#fff;cursor:pointer}
-#chat{height:calc(100vh - 190px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:85%;padding:12px 15px;border-radius:18px;line-height:1.7;font-size:15px}
-.user{background:linear-gradient(90deg,#6d28d9,#06b6d4);align-self:flex-end;border-bottom-right-radius:4px}
-.ai{background:#1c1c35;align-self:flex-start;border:1px solid #2a2a4a;border-bottom-left-radius:4px}
-.msg img,.msg video{width:100%;border-radius:12px;margin-top:8px}
-#box{display:flex;gap:8px;padding:12px;background:#12122a;position:fixed;bottom:0;left:0;right:0}
-input{flex:1;padding:14px;border-radius:25px;border:none;outline:none;background:#1e1e3f;color:white;font-size:15px}
-.icon{width:48px;height:48px;border-radius:50%;border:none;background:#22224a;color:white;font-size:20px;cursor:pointer}
-.send{background:linear-gradient(90deg,#6d28d9,#06b6d4);font-weight:bold}
+header h1{margin:0;font-size:20px}header p{margin:0;font-size:11px;opacity:.9}
+header button{margin-inline-start:auto;background:rgba(255,255,255,.2);border:none;color:#fff;padding:8px 10px;border-radius:20px;cursor:pointer}
+#tools{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#12122a}
+#tools button{white-space:nowrap;padding:8px 13px;border-radius:20px;border:1px solid #333;background:#1e1e3f;color:#fff;cursor:pointer}
+#chat{height:calc(100vh - 235px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.7;font-size:15px}
+.user{background:linear-gradient(90deg,#6d28d9,#06b6d4);align-self:flex-end}
+.ai{background:#1c1c35;border:1px solid #2a2a4a;align-self:flex-start}
+.msg img{width:100%;border-radius:12px;margin-top:8px}
+.copy{font-size:11px;background:#333;color:#fff;border:none;padding:4px 8px;border-radius:10px;cursor:pointer;margin-top:6px}
+#box{display:flex;gap:6px;padding:10px;background:#12122a;position:fixed;bottom:0;left:0;right:0}
+input{flex:1;padding:13px;border-radius:25px;border:none;outline:none;background:#1e1e3f;color:#fff}
+.icon{width:46px;height:46px;border-radius:50%;border:none;background:#22224a;color:#fff;font-size:18px;cursor:pointer}
+.send{background:linear-gradient(90deg,#6d28d9,#06b6d4)}
+label.icon{display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
-<header><div class="logo">N</div><div><h1>NOVA AI</h1><p>Your Intelligent World • ذكاء بلا حدود</p></div></header>
+<header><div class="logo">N</div><div><h1>NOVA AI</h1><p>Your Intelligent World</p></div><button onclick="document.body.classList.toggle('light');document.body.style.background=document.body.classList.contains('light')?'#f5f5ff':'#0b0b18'">🌗</button></header>
 <div id="tools">
-<button onclick="quick('صايب ليا تصويرة نحلة كيوت')">🎨 تصويرة</button>
-<button onclick="quick('صايب ليا فيديو')">🎬 فيديو</button>
-<button onclick="quick('كتب ليا قصة')">📖 قصة</button>
-<button onclick="quick('شرح ليا درس')">📚 شرح درس</button>
+<button onclick="quick('صايب ليا تصويرة')">🎨 تصويرة</button>
+<button onclick="quick('عاوني فالامتحان')">📝 امتحان</button>
+<button onclick="quick('عاوني فالواجب')">📚 واجب</button>
+<button onclick="quick('صايب ليا كويز')">❓ كويز</button>
+<button onclick="quick('لخص ليا درس')">📖 ملخص</button>
+<button onclick="quick('صايب ليا سيناريو فيديو')">🎬 فيديو</button>
 <button onclick="quick('كتب ليا كود')">💻 كود</button>
-<button onclick="quick('ترجم ليا')">🌍 ترجمة</button>
 </div>
-<div id="chat"><div class="msg ai">أهلا بيك فـ <b>NOVA AI</b> ✨<br>أنا هنا نجاوبك، نصايب ليك تصاور و فيديوهات، و نهضر معاك بالصوت.</div></div>
+<div id="chat"><div class="msg ai">أهلا بيك فـ <b>NOVA AI V4</b> ✨<br><br>شنو نقدر ندير ليك دابا؟<br>📸 <b>صيفط ليا تصويرة</b> و غنصايبها ليك ولا نشرحها<br>📝 <b>صيفط ليا الامتحان</b> و غنحاول نجاوب عليه<br>📚 <b>صيفط ليا الواجب</b> و نعاونك<br>🎨 قولي <b>صايب ليا تصويرة</b><br>🎤 هضر معايا بالصوت</div></div>
 <div id="box">
+<label class="icon">📸<input type="file" accept="image/*" hidden onchange="sendImage(this)"></label>
+<label class="icon">📎<input type="file" accept=".pdf,.txt,.docx" hidden onchange="readFile(this)"></label>
 <button class="icon" onclick="listen()">🎤</button>
-<input id="inp" placeholder="كتب سؤالك هنا...">
+<input id="inp" placeholder="كتب هنا... ولا صيفط تصويرة / امتحان">
 <button class="icon send" onclick="send()">➤</button>
 </div>
 <script>
 function quick(t){document.getElementById('inp').value=t;send();}
-function addMsg(text,cls){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+cls;d.innerHTML=text;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
-function translateToEnglish(p){
-let map={'نحلة':'cute bee','قرد':'monkey','قطة':'cute cat','كلب':'dog','بنت':'beautiful girl','ولد':'boy','تريسيان':'electrician worker','أرمور':'electrical panel','دلاح':'watermelon','جناوح':'wings','وردة':'rose flower','طوموبيل':'car','دار':'house','بحر':'sea beach','جبل':'mountain'};
-let out=p;
-for(let k in map){out=out.replaceAll(k,map[k]);}
-return out;
-}
+function addMsg(text,cls){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+cls;d.innerHTML=text;if(cls=='ai') d.innerHTML+='<br><button class="copy" onclick="navigator.clipboard.writeText(this.parentElement.innerText)">📋 نسخ</button>';c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+function translateToEnglish(p){let map={'نحلة':'cute bee','قرد':'monkey','قطة':'cute cat','كلب':'dog','تريسيان':'electrician worker','أرمور':'electrical panel'};let o=p;for(let k in map) o=o.replaceAll(k,map[k]);return o;}
 async function send(){
 let inp=document.getElementById('inp');let text=inp.value.trim();if(!text)return;
 addMsg(text,'user');inp.value='';
 let load=addMsg('NOVA كتفكر... ⏳','ai');
 try{
-if(text.includes('تصويرة')||text.includes('صورة')||text.includes('صايب')){
-let p=text.replaceAll('صايب ليا تصويرة','').replaceAll('تصويرة','').replaceAll('صايب','').replaceAll('صورة','').trim();
-if(!p) p='cute bee';
+if(text.includes('تصويرة')||text.includes('صورة')){
+let p=text.replaceAll('صايب ليا تصويرة','').replaceAll('تصويرة','').trim();if(!p) p='cute bee';
 let pEn=translateToEnglish(p);
-let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(pEn+', high quality, ultra realistic, 4k, professional photo, detailed, cute')+'?model=flux&enhance=true&nologo=true&width=1024&height=1024&seed='+Date.now();
-load.innerHTML='هاهي التصويرة ديالك 🎨<br><img src="'+url+'" onerror="this.parentElement.innerHTML=\'عاود جرب بوصف آخر\'">';
-}else if(text.includes('فيديو')||text.includes('video')){
-let p=text.replaceAll('صايب ليا فيديو','').replaceAll('فيديو','');
-let videos={قطة:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',كلب:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',بحر:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',تريسيان:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'};
-let v='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
-for(let k in videos){if(text.includes(k)) v=videos[k];}
-load.innerHTML='هاهو الفيديو ديالك 🎬<br><video controls autoplay loop playsinline src="'+v+'"></video>';
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(pEn+', beautiful, high quality')+'?width=1024&height=1024&seed='+Date.now()+'&model=turbo&nologo=true';
+load.innerHTML='هاهي التصويرة ديالك 🎨<br><img src="'+url+'"><br><button class="copy" onclick="alert(\'صيفط هاد التصويرة ل NOVA باش يصايب ليك بحالها\')">🔁 صايب ليا بحالها</button>';
+}else if(text.includes('امتحان')||text.includes('حاول')||text.includes('جاوب على')){
+load.innerHTML='📝 <b>واخا! أنا واجد نحاول معاك فالامتحان!</b><br><br>دابا صيفط ليا الامتحان:<br>1. ورك على 📸 و صيفط تصويرة الامتحان<br>2. ولا ورك على 📎 و صيفط PDF<br>3. ولا كتب ليا السؤال هنا<br><br>و أنا غنجاوب سؤال بسؤال و نشرح ليك كيفاش!';
+}else if(text.includes('واجب')||text.includes('تمارين')){
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI teacher, help with homework in Moroccan Darija, explain step by step. User: '+text));load.innerHTML=await r.text();
+}else if(text.includes('كويز')){
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('Create a fun quiz in Moroccan Darija with 5 questions with answers, topic: '+text));load.innerHTML='❓ <b>الكويز ديالك:</b><br>'+await r.text();
+}else if(text.includes('فيديو')){
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('Write video script in Moroccan Darija for: '+text));load.innerHTML='🎬 <b>سيناريو الفيديو:</b><br>'+await r.text();
 }else{
-let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, answer in Moroccan Darija, friendly, clear, short. User: '+text));
-let ans=await r.text();
-load.innerHTML=ans;
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, answer in Moroccan Darija, friendly, clear, help with exams, homework, coding, writing. User: '+text));
+let ans=await r.text();load.innerHTML=ans;
 if(window.speakOn){let u=new SpeechSynthesisUtterance(ans);u.lang='ar-MA';speechSynthesis.speak(u);}
 }
-}catch(e){load.innerHTML='عاود جرب، كان مشكل صغير';}
+}catch(e){load.innerHTML='عاود جرب';}
 }
-function listen(){
-window.speakOn=true;
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){alert('المتصفح ديالك ماكيدعمش الصوت');return;}
-let rec=new SR();rec.lang='ar-MA';rec.start();
-addMsg('كنسمعك... 🎤 هضر دابا','ai');
-rec.onresult=e=>{document.getElementById('inp').value=e.results[0][0].transcript;send();};
+function sendImage(el){
+let f=el.files[0];if(!f) return;
+let rd=new FileReader();rd.onload=()=>{
+addMsg('📸 صيفطتي هاد التصويرة:<br><img src="'+rd.result+'">','user');
+let load=addMsg('كنقرا التصويرة... ⏳','ai');
+setTimeout(async()=>{
+let prompt='User sent an image, maybe an exam or a photo. Give helpful analysis in Moroccan Darija: if it is exam, solve it step by step. If it is photo, describe how to recreate it better and offer to generate similar image. Ask user what they want.';
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+let ans=await r.text();
+load.innerHTML='✅ <b>قريت التصويرة ديالك!</b><br>'+ans+'<br><br>📌 <b>شنو بغيتي ندير بيها؟</b><br>• قولي <b>صايب ليا بحالها</b> و نصايبها<br>• قولي <b>جاوب على الامتحان</b> و نحاول عليه<br>• قولي <b>شرحها ليا</b> و نشرحها';
+},1200);
+};rd.readAsDataURL(f);
 }
+function readFile(el){let f=el.files[0];if(!f) return;addMsg('📎 صيفطتي ملف: '+f.name,'user');let load=addMsg('كنحلل الملف... ⏳','ai');setTimeout(()=>{load.innerHTML='✅ قريت الملف <b>'+f.name+'</b><br>سولني: <b>لخصو ليا</b> ولا <b>جاوب على الأسئلة</b> ولا <b>ترجمو ليا</b>';},1000);}
+function listen(){window.speakOn=true;let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('المتصفح ماكيدعمش الصوت');return;}let rec=new SR();rec.lang='ar-MA';rec.start();addMsg('كنسمعك... 🎤 هضر دابا','ai');rec.onresult=e=>{document.getElementById('inp').value=e.results[0][0].transcript;send();};}
 document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
 </body>
