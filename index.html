@@ -1,0 +1,128 @@
+# NOVA-AI
+NOVA AI - Advanced multilingual artificial intelligence platform for everyone.
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+ padding:20px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #20283b;
+}
+.logo{font-size:27px;font-weight:bold;color:#8b7cff}
+.logo span{color:#fff}
+.status{color:#65e6ad;font-size:13px}
+main{
+ max-width:850px;margin:65px auto;padding:20px;
+ text-align:center;
+}
+h1{font-size:42px;margin-bottom:12px}
+h1 span{
+ background:linear-gradient(90deg,#8b7cff,#35d8d0);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{color:#a5afc4;line-height:1.8}
+.chat{
+ margin-top:45px;background:#111a2b;
+ border:1px solid #27334b;border-radius:20px;
+ padding:15px;
+}
+#messages{
+ min-height:220px;max-height:400px;
+ overflow-y:auto;text-align:right;
+}
+.message{
+ padding:14px;margin:12px 0;
+ border-radius:13px;line-height:1.8;
+ background:#1c2940;white-space:pre-wrap;
+}
+.user{background:#34305c}
+.input-area{display:flex;gap:10px;margin-top:15px}
+input{
+ flex:1;min-width:0;padding:16px;
+ border:1px solid #35415c;border-radius:12px;
+ background:#0b1220;color:white;outline:none;
+}
+button{
+ border:0;border-radius:12px;padding:14px 22px;
+ background:linear-gradient(120deg,#7968f7,#31bfc9);
+ color:white;font-weight:bold;cursor:pointer;
+}
+button:hover{opacity:.85}
+footer{color:#76839b;font-size:12px;margin-top:25px}
+@media(max-width:600px){
+ h1{font-size:32px}
+ main{margin:35px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ NOVA <span>AI</span></div>
+ <div class="status">● NOVA ONLINE</div>
+</header>
+
+<main>
+ <h1>مرحبا بك في <span>NOVA AI</span></h1>
+ <p class="subtitle">
+ مساعدك الذكي الجديد.<br>
+ أفكارك، إبداعك، ومستقبلك في مكان واحد.
+ </p>
+
+ <div class="chat">
+  <div id="messages">
+   <div class="message">
+    مرحبا! أنا NOVA AI 🚀
+    كيف يمكنني مساعدتك اليوم؟
+   </div>
+  </div>
+
+  <div class="input-area">
+   <input id="prompt"
+    placeholder="اكتب رسالتك هنا..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">إرسال</button>
+  </div>
+ </div>
+
+ <footer>
+  NOVA AI © 2026 — Your Intelligent Future
+ </footer>
+</main>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("prompt");
+ const messages=document.getElementById("messages");
+ const question=input.value.trim();
+
+ if(!question)return;
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=question;
+ messages.appendChild(user);
+
+ const answer=document.createElement("div");
+ answer.className="message";
+ answer.textContent=
+ "وصلني سؤالك بنجاح! 🚀 واجهة NOVA AI جاهزة. المرحلة القادمة هي ربط محرك الذكاء الاصطناعي الحقيقي حتى نقدر نجاوبك بذكاء.";
+ messages.appendChild(answer);
+
+ input.value="";
+ messages.scrollTop=messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
