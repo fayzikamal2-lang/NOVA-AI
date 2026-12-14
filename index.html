@@ -1,126 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA AI</title>
+<title>NOVA AI - Your Intelligent World</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090d18;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-header{
- padding:20px 7%;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid #20283b;
-}
-.logo{font-size:27px;font-weight:bold;color:#8b7cff}
-.logo span{color:#fff}
-.status{color:#65e6ad;font-size:13px}
-main{
- max-width:850px;margin:65px auto;padding:20px;
- text-align:center;
-}
-h1{font-size:42px;margin-bottom:12px}
-h1 span{
- background:linear-gradient(90deg,#8b7cff,#35d8d0);
- -webkit-background-clip:text;color:transparent;
-}
-.subtitle{color:#a5afc4;line-height:1.8}
-.chat{
- margin-top:45px;background:#111a2b;
- border:1px solid #27334b;border-radius:20px;
- padding:15px;
-}
-#messages{
- min-height:220px;max-height:400px;
- overflow-y:auto;text-align:right;
-}
-.message{
- padding:14px;margin:12px 0;
- border-radius:13px;line-height:1.8;
- background:#1c2940;white-space:pre-wrap;
-}
-.user{background:#34305c}
-.input-area{display:flex;gap:10px;margin-top:15px}
-input{
- flex:1;min-width:0;padding:16px;
- border:1px solid #35415c;border-radius:12px;
- background:#0b1220;color:white;outline:none;
-}
-button{
- border:0;border-radius:12px;padding:14px 22px;
- background:linear-gradient(120deg,#7968f7,#31bfc9);
- color:white;font-weight:bold;cursor:pointer;
-}
-button:hover{opacity:.85}
-footer{color:#76839b;font-size:12px;margin-top:25px}
-@media(max-width:600px){
- h1{font-size:32px}
- main{margin:35px auto}
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f1e;color:white}
+header{text-align:center;padding:20px;background:linear-gradient(90deg,#7b2ff7,#00d4ff)}
+header h1{margin:0;font-size:32px}header p{margin:5px;opacity:.8}
+#chat{height:55vh;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:12px 15px;border-radius:15px;line-height:1.6}
+.user{background:#7b2ff7;align-self:flex-start}
+.ai{background:#1e1e35;align-self:flex-end;border:1px solid #333}
+.msg img{width:100%;border-radius:10px;margin-top:8px}
+#box{display:flex;gap:8px;padding:12px;background:#151528;position:fixed;bottom:0;left:0;right:0}
+input{flex:1;padding:14px;border-radius:25px;border:none;outline:none;background:#222244;color:white}
+button{padding:12px 18px;border:none;border-radius:25px;background:linear-gradient(90deg,#7b2ff7,#00d4ff);color:white;font-weight:bold;cursor:pointer}
+#tools{text-align:center;padding:8px;font-size:13px;opacity:.7}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">✦ NOVA <span>AI</span></div>
- <div class="status">● NOVA ONLINE</div>
-</header>
-
-<main>
- <h1>مرحبا بك في <span>NOVA AI</span></h1>
- <p class="subtitle">
- مساعدك الذكي الجديد.<br>
- أفكارك، إبداعك، ومستقبلك في مكان واحد.
- </p>
-
- <div class="chat">
-  <div id="messages">
-   <div class="message">
-    مرحبا! أنا NOVA AI 🚀
-    كيف يمكنني مساعدتك اليوم؟
-   </div>
-  </div>
-
-  <div class="input-area">
-   <input id="prompt"
-    placeholder="اكتب رسالتك هنا..."
-    onkeydown="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">إرسال</button>
-  </div>
- </div>
-
- <footer>
-  NOVA AI © 2026 — Your Intelligent Future
- </footer>
-</main>
-
+<header><h1>✦ NOVA AI</h1><p>Your Intelligent World</p></header>
+<div id="tools">جرب: صايب ليا تصويرة قرد عندو جناوح كياكل الدلاح | هضر معايا بالصوت | ترجم ليا</div>
+<div id="chat"><div class="msg ai">أهلا بيك في <b>NOVA AI</b> 🚀<br>أنا مساعدك الذكي. سولني على أي حاجة، و إلا بغيتي تصويرة قولي "صايب ليا تصويرة..."<br>و إلا بغيتي نهضر قولي "هضر بالصوت"</div></div>
+<div id="box"><input id="inp" placeholder="كتب هنا..."><button onclick="send()">إرسال ➤</button></div>
 <script>
-function sendMessage(){
- const input=document.getElementById("prompt");
- const messages=document.getElementById("messages");
- const question=input.value.trim();
-
- if(!question)return;
-
- const user=document.createElement("div");
- user.className="message user";
- user.textContent=question;
- messages.appendChild(user);
-
- const answer=document.createElement("div");
- answer.className="message";
- answer.textContent=
- "وصلني سؤالك بنجاح! 🚀 واجهة NOVA AI جاهزة. المرحلة القادمة هي ربط محرك الذكاء الاصطناعي الحقيقي حتى نقدر نجاوبك بذكاء.";
- messages.appendChild(answer);
-
- input.value="";
- messages.scrollTop=messages.scrollHeight;
+let history=[];
+async function send(){
+let inp=document.getElementById('inp');let text=inp.value.trim();if(!text)return;
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg user">${text}</div>`;inp.value='';
+let load=document.createElement('div');load.className='msg ai';load.innerText='NOVA كتفكر... ⏳';chat.appendChild(load);chat.scrollTop=chat.scrollHeight;
+let reply='';
+try{
+if(text.includes('تصويرة')||text.includes('صايب')||text.includes('صورة')||text.includes('image')){
+let prompt=text.replace('صايب ليا تصويرة','').replace('صايب','').replace('تصويرة','');
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?nologo=true&width=1024&height=1024';
+reply=`هاهي التصويرة ديالك 🎨<br><img src="${url}">`;
+}else{
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, smart assistant, answer in Moroccan Darija, friendly, short. User: '+text));
+reply=await r.text();
 }
+}catch(e){reply='عاود جرب، كان مشكل صغير في الاتصال';}
+load.innerHTML=reply;chat.scrollTop=chat.scrollHeight;
+if(text.includes('هضر')||text.includes('صوت')||text.includes('قولها')){
+let u=new SpeechSynthesisUtterance(load.innerText);u.lang='ar-MA';speechSynthesis.speak(u);
+}
+}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
-
 </body>
 </html>
