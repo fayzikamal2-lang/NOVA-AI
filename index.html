@@ -33,7 +33,7 @@ input{flex:1;padding:14px;border-radius:25px;border:none;outline:none;background
 <button onclick="quick('كتب ليا كود')">💻 كود</button>
 <button onclick="quick('ترجم ليا')">🌍 ترجمة</button>
 </div>
-<div id="chat"><div class="msg ai">أهلا بيك فـ <b>NOVA AI</b> ✨<br>أنا هنا نجاوبك، نصايب ليك تصاور و فيديوهات، و نهضر معاك بالصوت.<br><br>جرب تكتب: <b>صايب ليا فيديو ديال قطة كتلعب</b></div></div>
+<div id="chat"><div class="msg ai">أهلا بيك فـ <b>NOVA AI</b> ✨<br>أنا هنا نجاوبك، نصايب ليك تصاور و فيديوهات، و نهضر معاك بالصوت.</div></div>
 <div id="box">
 <button class="icon" onclick="listen()">🎤</button>
 <input id="inp" placeholder="كتب سؤالك هنا...">
@@ -53,9 +53,8 @@ let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?nologo=t
 load.innerHTML='هاهي التصويرة ديالك 🎨<br><img src="'+url+'">';
 }else if(text.includes('فيديو')||text.includes('video')){
 let p=text.replaceAll('صايب ليا فيديو','').replaceAll('فيديو','');
-// فيديو مجاني من Pexels حسب الموضوع
-let videos={قطة:'https://videos.pexels.com/video-files/2795747/2795747-hd_1920_1080_25fps.mp4',كلب:'https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4',بحر:'https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4'};
-let v=videos['قطة'];
+let videos={قطة:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',كلب:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',بحر:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',تريسيان:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'};
+let v='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
 for(let k in videos){if(text.includes(k)) v=videos[k];}
 load.innerHTML='هاهو الفيديو ديالك 🎬<br><video controls autoplay loop src="'+v+'"></video><br><small>موضوع: '+p+'</small>';
 }else{
