@@ -1,85 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA AI - Your Intelligent World</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>NOVA AI PRO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#0b0b18;color:#fff}
-header{background:linear-gradient(90deg,#6d28d9,#06b6d4);padding:12px;display:flex;align-items:center;gap:10px}
-.logo{width:46px;height:46px;background:#fff;color:#6d28d9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
-header h1{margin:0;font-size:20px}header p{margin:0;font-size:11px;opacity:.9}
-#keybox{background:#1c1c35;padding:10px;display:flex;gap:6px}
-#keybox input{flex:1;padding:10px;border-radius:10px;border:none;background:#22224a;color:#fff}
-#keybox button{padding:10px;border:none;border-radius:10px;background:#06b6d4;color:#fff;font-weight:bold;cursor:pointer}
-#tools{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#12122a}
-#tools button{white-space:nowrap;padding:8px 13px;border-radius:20px;border:1px solid #333;background:#1e1e3f;color:#fff;cursor:pointer}
-#chat{height:calc(100vh - 280px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.7;font-size:15px}
-.user{background:linear-gradient(90deg,#6d28d9,#06b6d4);align-self:flex-end}
-.ai{background:#1c1c35;border:1px solid #2a2a4a;align-self:flex-start}
-.msg img{width:100%;border-radius:12px;margin-top:8px}
-#box{display:flex;gap:6px;padding:10px;background:#12122a;position:fixed;bottom:0;left:0;right:0}
-#inp{flex:1;padding:13px;border-radius:25px;border:none;outline:none;background:#1e1e3f;color:#fff}
-.icon{width:46px;height:46px;border-radius:50%;border:none;background:#22224a;color:#fff;font-size:18px;cursor:pointer}
-.send{background:linear-gradient(90deg,#6d28d9,#06b6d4)}
-label.icon{display:flex;align-items:center;justify-content:center}
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:white;font-family:Arial}
+header{padding:20px;background:#101b30;text-align:center}
+.logo{font-size:28px;color:#60a5fa;font-weight:bold}
+main{max-width:750px;margin:auto;padding:18px}
+h2{text-align:center}
+.sub{text-align:center;color:#9aabc4}
+.settings{background:#142139;padding:15px;border-radius:14px;margin:20px 0}
+input,textarea{width:100%;padding:14px;border-radius:10px;border:1px solid #344968;background:#091426;color:white;margin:8px 0}
+button{padding:12px 18px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:bold}
+#chat{height:48vh;min-height:300px;overflow:auto;background:#101a2d;padding:12px;border-radius:14px}
+.msg{padding:13px;margin:10px 0;border-radius:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{background:#174b85}
+.ai{background:#22324a}
+.controls{display:flex;gap:8px;margin-top:12px}
+.controls textarea{flex:1;min-height:55px}
+footer{text-align:center;color:#8293ad;padding:20px}
 </style>
 </head>
 <body>
-<header><div class="logo">N</div><div><h1>NOVA AI</h1><p>Your Intelligent World - كتشوف و كتقرا</p></div></header>
-<div id="keybox">
-<input id="apikey" placeholder="حط هنا Gemini API Key ديالك">
-<button onclick="saveKey()">حفظ 🔑</button>
+<header><div class="logo">NOVA AI PRO ✨</div></header>
+<main>
+<h2>مرحباً بك في NOVA AI</h2>
+<p class="sub">مساعدك الذكي لجميع المهام</p>
+
+<div class="settings">
+<b>ربط Groq AI</b>
+<input id="key" type="password" placeholder="Groq API Key">
+<button onclick="saveKey()">حفظ المفتاح</button>
+<p id="status">في انتظار المفتاح</p>
 </div>
-<div id="tools">
-<button onclick="quick('صايب ليا تصويرة')">🎨 تصويرة</button>
-<button onclick="quick('عاوني فالامتحان')">📝 امتحان</button>
-<button onclick="quick('عاوني فالواجب')">📚 واجب</button>
-<button onclick="quick('صايب ليا كويز')">❓ كويز</button>
+
+<div style="margin-bottom:12px">
+<button onclick="clearChat()">محادثة جديدة</button>
 </div>
-<div id="chat"><div class="msg ai">أهلا بيك فـ <b>NOVA AI V5 - بعينين!</b> 👀✨<br><br>دابا نقدر نشوف!<br>📸 صيفط ليا تصويرة الامتحان و غنقراها و نجاوب عليها</div></div>
-<div id="box">
-<label class="icon">📸<input type="file" accept="image/*" hidden onchange="sendImage(this)"></label>
-<button class="icon" onclick="listen()">🎤</button>
-<input id="inp" placeholder="كتب هنا...">
-<button class="icon send" onclick="send()">➤</button>
+
+<div id="chat">
+<div class="msg ai">أهلاً بك! أنا NOVA AI PRO. كيف أساعدك اليوم؟</div>
 </div>
+
+<div class="controls">
+<textarea id="prompt" placeholder="اكتب رسالتك هنا..."></textarea>
+<button id="send" onclick="sendMessage()">إرسال</button>
+</div>
+</main>
+<footer>NOVA AI PRO © 2026</footer>
+
 <script>
-let KEY=localStorage.getItem('nova_gemini')||'';
-document.getElementById('apikey').value=KEY;
-function saveKey(){let k=document.getElementById('apikey').value.trim();localStorage.setItem('nova_gemini',k);KEY=k;alert('صافي تحفظ! دابا NOVA AI كتشوف! 👀');}
-function quick(t){document.getElementById('inp').value=t;send();}
-function addMsg(text,cls){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+cls;d.innerHTML=text;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
-async function send(){
-let inp=document.getElementById('inp');let text=inp.value.trim();if(!text)return;
-addMsg(text,'user');inp.value='';
-let load=addMsg('NOVA كتفكر... ⏳','ai');
-if(text.includes('تصويرة')){
-let p=text.replaceAll('صايب ليا تصويرة','').trim()||'cute bee';
-let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(p+', beautiful')+'?width=1024&height=1024&seed='+Date.now()+'&model=turbo&nologo=true';
-load.innerHTML='هاهي التصويرة 🎨<br><img src="'+url+'">';
-}else{
-try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, answer in Moroccan Darija. User: '+text));load.innerHTML=await r.text();}catch(e){load.innerHTML='عاود جرب';}
+const MODEL="openai/gpt-oss-120b";
+const API="https://api.groq.com/openai/v1/chat/completions";
+let KEY=sessionStorage.getItem("nova_key")||"";
+let history=[];
+
+function saveKey(){
+let k=document.getElementById("key").value.trim();
+if(!k.startsWith("gsk_")){alert("تحقق من مفتاح Groq");return;}
+KEY=k;
+sessionStorage.setItem("nova_key",k);
+document.getElementById("key").value="";
+document.getElementById("status").textContent="تم حفظ المفتاح لهذه الجلسة ✓";
 }
+
+function addMsg(t,type){
+let d=document.createElement("div");
+d.className="msg "+type;
+d.textContent=t;
+document.getElementById("chat").appendChild(d);
+document.getElementById("chat").scrollTop=999999;
+return d;
 }
-async function sendImage(el){
-let f=el.files[0];if(!f) return;
-let rd=new FileReader();rd.onload=async()=>{
-let base64=rd.result.split(',')[1];
-addMsg('📸 صيفطتي هاد التصويرة:<br><img src="'+rd.result+'">','user');
-let load=addMsg('كنقرا التصويرة بعينيا... 👀⏳','ai');
-if(!KEY){load.innerHTML='⚠️ خاصك تحط Gemini API Key الفوق باش نشوف التصويرة!<br><br>سير لـ aistudio.google.com > Get API Key > كوبيه و لصقو الفوق و ورك حفظ.';return;}
+
+async function sendMessage(){
+let p=document.getElementById("prompt");
+let msg=p.value.trim();
+let btn=document.getElementById("send");
+if(!msg||btn.disabled)return;
+if(!KEY){alert("أدخل مفتاح Groq أولاً");return;}
+
+addMsg(msg,"user");
+p.value="";
+history.push({role:"user",content:msg});
+btn.disabled=true;
+let loading=addMsg("NOVA AI يفكر...","ai");
+
 try{
-let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'You are NOVA AI, expert teacher. Read this image, if exam in French answer ALL questions in French + explain in Moroccan Darija, step by step.'},{inline_data:{mime_type:f.type,data:[STRIPPED]
-let data=await res.json();
-let ans=data.candidates[0].content.parts[0].text;
-load.innerHTML='✅ <b>قريت الامتحان بعينيا!</b><br>'+ans.replaceAll('\n','<br>');
-}catch(e){load.innerHTML='كان مشكل فالـ Key، تأكد منو و عاود جرب.';}
-};rd.readAsDataURL(f);
+let r=await fetch(API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+KEY
+},
+body:JSON.stringify({
+model:MODEL,
+messages:[
+{role:"system",content:"أنت NOVA AI PRO، مساعد ذكي واحترافي. أجب بدقة وباللغة التي يستعملها المستخدم."},
+...history
+],
+temperature:0.7,
+max_completion_tokens:2048
+})
+});
+let data=await r.json();
+if(!r.ok)throw new Error(data.error?.message||"خطأ في الاتصال");
+let answer=data.choices?.[0]?.message?.content;
+if(!answer)throw new Error("لم يصل جواب");
+history.push({role:"assistant",content:answer});
+loading.textContent=answer;
+}catch(e){
+history.pop();
+loading.textContent="خطأ: "+e.message;
+}finally{
+btn.disabled=false;
 }
-function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR) return;let rec=new SR();rec.lang='ar-MA';rec.start();addMsg('كنسمعك... 🎤','ai');rec.onresult=e=>{document.getElementById('inp').value=e.results[0][0].transcript;send();};}
-document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+}
+
+function clearChat(){
+history=[];
+document.getElementById("chat").innerHTML="";
+addMsg("محادثة جديدة! كيف أساعدك؟","ai");
+}
+
+document.getElementById("prompt").addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();sendMessage();
+}
+});
 </script>
 </body>
 </html>
