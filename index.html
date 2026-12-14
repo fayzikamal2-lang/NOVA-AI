@@ -26,7 +26,7 @@ input{flex:1;padding:14px;border-radius:25px;border:none;outline:none;background
 <body>
 <header><div class="logo">N</div><div><h1>NOVA AI</h1><p>Your Intelligent World • ذكاء بلا حدود</p></div></header>
 <div id="tools">
-<button onclick="quick('صايب ليا تصويرة')">🎨 تصويرة</button>
+<button onclick="quick('صايب ليا تصويرة نحلة كيوت')">🎨 تصويرة</button>
 <button onclick="quick('صايب ليا فيديو')">🎬 فيديو</button>
 <button onclick="quick('كتب ليا قصة')">📖 قصة</button>
 <button onclick="quick('شرح ليا درس')">📚 شرح درس</button>
@@ -42,23 +42,31 @@ input{flex:1;padding:14px;border-radius:25px;border:none;outline:none;background
 <script>
 function quick(t){document.getElementById('inp').value=t;send();}
 function addMsg(text,cls){let c=document.getElementById('chat');let d=document.createElement('div');d.className='msg '+cls;d.innerHTML=text;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+function translateToEnglish(p){
+let map={'نحلة':'cute bee','قرد':'monkey','قطة':'cute cat','كلب':'dog','بنت':'beautiful girl','ولد':'boy','تريسيان':'electrician worker','أرمور':'electrical panel','دلاح':'watermelon','جناوح':'wings','وردة':'rose flower','طوموبيل':'car','دار':'house','بحر':'sea beach','جبل':'mountain'};
+let out=p;
+for(let k in map){out=out.replaceAll(k,map[k]);}
+return out;
+}
 async function send(){
 let inp=document.getElementById('inp');let text=inp.value.trim();if(!text)return;
 addMsg(text,'user');inp.value='';
 let load=addMsg('NOVA كتفكر... ⏳','ai');
 try{
-if(text.includes('تصويرة')||text.includes('صورة')||text.includes('صايب ليا تصويرة')){
-let p=text.replaceAll('صايب ليا تصويرة','').replaceAll('تصويرة','').replaceAll('صايب','');
-let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?nologo=true&width=1024&height=1024&seed='+Date.now();
-load.innerHTML='هاهي التصويرة ديالك 🎨<br><img src="'+url+'">';
+if(text.includes('تصويرة')||text.includes('صورة')||text.includes('صايب')){
+let p=text.replaceAll('صايب ليا تصويرة','').replaceAll('تصويرة','').replaceAll('صايب','').replaceAll('صورة','').trim();
+if(!p) p='cute bee';
+let pEn=translateToEnglish(p);
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(pEn+', high quality, ultra realistic, 4k, professional photo, detailed, cute')+'?model=flux&enhance=true&nologo=true&width=1024&height=1024&seed='+Date.now();
+load.innerHTML='هاهي التصويرة ديالك 🎨<br><img src="'+url+'" onerror="this.parentElement.innerHTML=\'عاود جرب بوصف آخر\'">';
 }else if(text.includes('فيديو')||text.includes('video')){
 let p=text.replaceAll('صايب ليا فيديو','').replaceAll('فيديو','');
 let videos={قطة:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',كلب:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',بحر:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',تريسيان:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4'};
 let v='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
 for(let k in videos){if(text.includes(k)) v=videos[k];}
-load.innerHTML='هاهو الفيديو ديالك 🎬<br><video controls autoplay loop src="'+v+'"></video><br><small>موضوع: '+p+'</small>';
+load.innerHTML='هاهو الفيديو ديالك 🎬<br><video controls autoplay loop playsinline src="'+v+'"></video>';
 }else{
-let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, answer in Moroccan Darija, friendly, clear, in place. User: '+text));
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('You are NOVA AI, answer in Moroccan Darija, friendly, clear, short. User: '+text));
 let ans=await r.text();
 load.innerHTML=ans;
 if(window.speakOn){let u=new SpeechSynthesisUtterance(ans);u.lang='ar-MA';speechSynthesis.speak(u);}
@@ -68,7 +76,7 @@ if(window.speakOn){let u=new SpeechSynthesisUtterance(ans);u.lang='ar-MA';speech
 function listen(){
 window.speakOn=true;
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){alert('المتصفح ديالك ماكيدعمش الصوت، كتب باليد');return;}
+if(!SR){alert('المتصفح ديالك ماكيدعمش الصوت');return;}
 let rec=new SR();rec.lang='ar-MA';rec.start();
 addMsg('كنسمعك... 🎤 هضر دابا','ai');
 rec.onresult=e=>{document.getElementById('inp').value=e.results[0][0].transcript;send();};
